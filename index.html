@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Caramelo & Cia — produtos para cães e gatos</title>
-<meta name="description" content="Loja demonstrativa de produtos para cães e gatos: camas, coleiras, comedouros e brinquedos. Monte o carrinho e faça o pedido pelo WhatsApp, com Pix.">
+<meta name="description" content="Loja demonstrativa de produtos para cães e gatos: camas, coleiras, comedouros, brinquedos e kits. Monte o carrinho e faça o pedido pelo WhatsApp, com Pix.">
 <meta name="theme-color" content="#e8994a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Caramelo & Cia">
 <meta property="og:title" content="Caramelo & Cia — produtos para cães e gatos">
-<meta property="og:description" content="Loja demonstrativa de produtos para cães e gatos: camas, coleiras, comedouros e brinquedos. Monte o carrinho e faça o pedido pelo WhatsApp, com Pix.">
+<meta property="og:description" content="Loja demonstrativa de produtos para cães e gatos: camas, coleiras, comedouros, brinquedos e kits. Monte o carrinho e faça o pedido pelo WhatsApp, com Pix.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23e8994a'/%3E%3Cellipse cx='20' cy='25' rx='8' ry='6.5' fill='%232b1d14'/%3E%3Ccircle cx='11.5' cy='16' r='3.4' fill='%232b1d14'/%3E%3Ccircle cx='17' cy='11' r='3.4' fill='%232b1d14'/%3E%3Ccircle cx='23.5' cy='11' r='3.4' fill='%232b1d14'/%3E%3Ccircle cx='28.8' cy='16' r='3.4' fill='%232b1d14'/%3E%3C/svg%3E">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -152,6 +152,7 @@ legend{font-weight:600;font-size:14px;margin-bottom:6px}
 .modal{width:min(920px,calc(100vw - 24px));border-radius:26px;margin:auto}
 .pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .pd .pic{aspect-ratio:1/1}
+.pd .gal{display:flex;flex-direction:column;padding-bottom:12px}
 .pd .info{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:14px}
 .pd h2{font-size:clamp(28px,3vw,38px)}
 .pd .desc{color:var(--soft)}
@@ -186,6 +187,13 @@ legend{font-weight:600;font-size:14px;margin-bottom:6px}
 .mini .pic{aspect-ratio:1/1}
 .mini span{display:block;padding:8px 10px;font-size:14px;font-weight:600;line-height:1.3}
 .mini small{display:block;font-weight:500;color:var(--soft)}
+.views{display:flex;gap:10px;padding:12px clamp(14px,2vw,20px) 0}
+.views button{display:grid;gap:4px;justify-items:center;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:6px 6px 4px;cursor:pointer;font-size:13px;font-weight:600}
+.views button[aria-pressed=true]{border-color:var(--ink)}
+.views svg{width:56px;height:56px;border-radius:10px;display:block}
+.badge{display:inline-block;align-self:flex-start;background:var(--red);color:#fff;border-radius:999px;font-size:13px;font-weight:700;padding:3px 10px}
+.card .badge{margin-bottom:2px}
+.kitlist{margin:0;padding-left:1.2em;color:var(--soft)}
 .total-pix{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}
 .fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:15;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 22px #0003}
 .fab svg{width:30px;height:30px;fill:#fff}
@@ -290,7 +298,7 @@ legend{font-weight:600;font-size:14px;margin-bottom:6px}
 <section class="band" id="produtos" style="padding-top:0">
   <div class="wrap">
     <h2 class="sec-title">Produtos</h2>
-    <p class="sec-sub">12 itens para passeio, descanso, alimentação e brincadeira.</p>
+    <p class="sec-sub">12 produtos e 3 kits para passeio, descanso, alimentação e brincadeira.</p>
     <div class="chips" role="group" aria-label="Filtrar por categoria" id="chips"></div>
     <div class="tools">
       <label class="search" for="q"><span class="sr" hidden>Buscar</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar produto, ex.: cama, coleira" aria-label="Buscar produto" autocomplete="off"></label>
@@ -395,9 +403,53 @@ corda:()=>tile('var(--sand)',`<path d="M110 270c40-120 140-120 180 0" fill="none
 lamber:()=>tile('var(--mint)',`<rect x="96" y="120" width="208" height="180" rx="34" fill="#5d8a5a"/><rect x="96" y="120" width="208" height="22" rx="11" fill="#7aa577"/><g fill="#4a7347"><circle cx="140" cy="170" r="10"/><circle cx="180" cy="170" r="10"/><circle cx="220" cy="170" r="10"/><circle cx="260" cy="170" r="10"/><circle cx="160" cy="210" r="10"/><circle cx="200" cy="210" r="10"/><circle cx="240" cy="210" r="10"/></g><path d="M130 252c20 14 40 14 60 0s40-14 80 0" stroke="#4a7347" stroke-width="10" fill="none" stroke-linecap="round"/>`)
 };
 
+const DOG=(o={})=>{const c=o.collar||'#d23f57';return `<g transform="translate(-10 40) scale(.74)">
+ <path d="M392 330c40-6 62-40 58-80" stroke="#c97a30" stroke-width="22" stroke-linecap="round" fill="none"/>
+ <path d="M200 380c-12-70 0-150 70-178 66-26 120 28 126 100 4 40-6 64-18 78Z" fill="#dc9248"/>
+ <path d="M340 214c44 34 50 116 26 166h12c12-14 22-38 18-78-3-36-20-70-56-88Z" fill="#b86a24" opacity=".6"/>
+ <path d="M250 250c-6 40 0 90 18 130h-46c-10-50-6-100 28-130Z" fill="#f6dcb6"/>
+ <path d="M232 300c-6 30-6 56-2 80h34c2-26 0-54-6-80Z" fill="#e3a058"/><path d="M292 300c-4 30-4 56 0 80h34c4-24 2-54-4-80Z" fill="#d38a40"/>
+ <ellipse cx="247" cy="382" rx="24" ry="11" fill="#f6dcb6"/><ellipse cx="309" cy="382" rx="24" ry="11" fill="#f6dcb6"/>
+ ${o.harness?`<path d="M214 236c36 22 96 22 132 0l8 30c-40 26-108 26-148 0Z" fill="${o.harness}"/><path d="M230 262c20 40 30 66 50 78 20-12 30-38 50-78-32 16-68 16-100 0Z" fill="${o.harness}"/><path d="M236 270c30 12 58 12 88 0" stroke="#fff" stroke-width="4" stroke-dasharray="8 8" fill="none" opacity=".7"/>`:''}
+ <path d="M222 214c30 18 86 18 114 0l4 20c-34 18-90 18-122 0Z" fill="${c}"/><circle cx="280" cy="246" r="11" fill="#f4c14a"/>
+ <path d="M206 120c-22-6-40 30-30 64 6 20 22 30 36 24Z" fill="#a85e1e"/><path d="M354 120c22-6 40 30 30 64-6 20-22 30-36 24Z" fill="#a85e1e"/>
+ <path d="M280 70c-62 0-92 44-92 96 0 46 36 76 92 76s92-30 92-76c0-52-30-96-92-96Z" fill="#e3a058"/>
+ <path d="M280 70c-20 0-36 6-48 14 20-4 40 0 52 14 12-14 32-18 52-14-12-8-28-14-56-14Z" fill="#f2b673"/>
+ <path d="M280 150c-40 0-58 22-58 44 0 26 26 44 58 44s58-18 58-44c0-22-18-44-58-44Z" fill="#f6dcb6"/>
+ <ellipse cx="280" cy="170" rx="17" ry="12" fill="#2b1d14"/>
+ <path d="M280 182v14m0 0c-6 10-18 12-26 6m26-6c6 10 18 12 26 6" stroke="#2b1d14" stroke-width="5" stroke-linecap="round" fill="none"/>
+ ${o.tongue?'<path d="M268 202c0 26 24 26 24 0Z" fill="#d23f57"/>':'<path d="M268 204c4 14 20 14 24 0" fill="#d23f57"/>'}
+ <circle cx="243" cy="132" r="10" fill="#2b1d14"/><circle cx="317" cy="132" r="10" fill="#2b1d14"/><circle cx="246" cy="128" r="3.4" fill="#fff"/><circle cx="320" cy="128" r="3.4" fill="#fff"/>
+ ${o.mouth||''}</g>`;};
+const scene=(bg,back,dog,front)=>`<svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="${bg}"/><circle cx="200" cy="190" r="140" fill="#fff" opacity=".35"/><ellipse cx="200" cy="330" rx="150" ry="18" fill="#2b1d14" opacity=".12"/>${back||''}${dog}${front||''}</svg>`;
+const firstFill=(svg,from)=>from;
+const scenes={
+ coleira:c=>scene('var(--blush)','',DOG({collar:c}),''),
+ peitoral:c=>scene('var(--sky)','',DOG({harness:c,collar:'none'}),''),
+ guia:()=>scene('var(--sand)','<path d="M196 230C230 150 300 80 330 40" stroke="#c97a30" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M316 30c18-14 40 2 30 20" stroke="#a85e1e" stroke-width="10" fill="none" stroke-linecap="round"/>',DOG(),''),
+ saquinho:()=>scene('var(--mint)','<path d="M196 230C230 150 300 80 330 40" stroke="#c97a30" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="268" y="96" width="38" height="52" rx="12" fill="#5d8a5a" transform="rotate(-28 287 122)"/><circle cx="283" cy="118" r="7" fill="#dcecd9"/>',DOG(),''),
+ cama:c=>scene('var(--sky)','<ellipse cx="200" cy="318" rx="170" ry="56" fill="'+c[0]+'"/>',DOG(),'<path d="M30 318c0 34 76 62 170 62s170-28 170-62c-20 26-80 40-170 40S50 344 30 318Z" fill="'+c[1]+'"/><ellipse cx="200" cy="322" rx="170" ry="26" fill="none" stroke="'+c[2]+'" stroke-width="16"/>'),
+ manta:c=>scene('var(--blush)','<path d="M40 300c50-24 270-24 320 0v40c-50 24-270 24-320 0Z" fill="'+c[0]+'"/><path d="M40 330c50 24 270 24 320 0v10c-50 24-270 24-320 0Z" fill="'+c[1]+'"/>',DOG(),''),
+ comedouro:()=>scene('var(--sand)','',DOG(),'<path d="M276 300h92l-10 34h-72Z" fill="#fffaf3"/><ellipse cx="322" cy="300" rx="46" ry="9" fill="#f3ece1"/><ellipse cx="322" cy="300" rx="36" ry="6" fill="#8a4a14"/>'),
+ garrafa:()=>scene('var(--mint)','',DOG({tongue:true}),'<rect x="300" y="210" width="42" height="110" rx="16" fill="#3f86a8"/><path d="M342 220c26 0 36 14 36 32h-26c0-8-4-14-10-14Z" fill="#f4c14a"/>'),
+ tapete:()=>scene('var(--blush)','<rect x="40" y="296" width="320" height="60" rx="26" fill="#e8994a"/>',DOG(),'<ellipse cx="320" cy="314" rx="32" ry="9" fill="#3f86a8"/><ellipse cx="80" cy="314" rx="32" ry="9" fill="#fffaf3"/>'),
+ bolinha:()=>scene('var(--sky)','',DOG(),'<circle cx="96" cy="318" r="26" fill="#f4c14a"/><path d="M72 310c16 6 32 6 48 0" stroke="#fff6d6" stroke-width="5" fill="none"/><circle cx="318" cy="324" r="18" fill="#d23f57"/>'),
+ corda:()=>scene('var(--sand)','',DOG({mouth:'<path d="M190 208h180" stroke="#3f86a8" stroke-width="16" stroke-linecap="round"/><path d="M190 208h180" stroke="#fffaf3" stroke-width="16" stroke-dasharray="14 14"/><circle cx="182" cy="208" r="18" fill="#d23f57"/><circle cx="378" cy="208" r="18" fill="#d23f57"/>'}),''),
+ lamber:()=>scene('var(--mint)','',DOG({tongue:true}),'<rect x="120" y="300" width="160" height="50" rx="16" fill="#5d8a5a"/><g fill="#4a7347"><circle cx="150" cy="322" r="6"/><circle cx="180" cy="322" r="6"/><circle cx="210" cy="322" r="6"/><circle cx="240" cy="322" r="6"/></g>')
+};
 const recolor=(svg,map)=>map?map.reduce((t,[a,b])=>t.split(a).join(b),svg):svg;
-const draw=(p,c)=>{const col=p.colors&&(p.colors.find(x=>x.n===c)||p.colors[0]);return recolor(art[p.art](),col&&col.map);};
-const cats=['Passeio','Descanso','Alimentação','Brincar'];
+const colOf=(p,c)=>p.colors&&(p.colors.find(x=>x.n===c)||p.colors[0]);
+const mapc=(col,hex)=>{const m=col&&col.map&&col.map.find(([a])=>a===hex);return m?m[1]:hex;};
+const draw=(p,c)=>{
+  if(p.kit){const pos=[[34,44,190],[176,96,190],[64,190,170]];return `<svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="${p.bg}"/>${p.kit.map((id,i)=>{const [x,y,w]=pos[i]||pos[0];return `<g transform="translate(${x} ${y})"><rect x="4" y="8" width="${w}" height="${w}" rx="26" fill="#2b1d14" opacity=".12"/><svg width="${w}" height="${w}" viewBox="0 0 400 400"><clipPath id="k${p.id}${i}"><rect width="400" height="400" rx="54"/></clipPath><g clip-path="url(#k${p.id}${i})">${art[byId[id].art]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g><rect width="400" height="400" rx="54" fill="none" stroke="#fff" stroke-width="14"/></svg></g>`;}).join('')}</svg>`;}
+  return recolor(art[p.art](),colOf(p,c)?.map);};
+const drawScene=(p,c)=>{const col=colOf(p,c);const sc=scenes[p.art];if(!sc)return '';
+  if(p.art==='coleira')return sc(mapc(col,'#d23f57'));
+  if(p.art==='peitoral')return sc(mapc(col,'#3f86a8'));
+  if(p.art==='cama')return sc([mapc(col,'#f6c48a'),mapc(col,'#c97a30'),mapc(col,'#e8994a')]);
+  if(p.art==='manta')return sc([mapc(col,'#cfe6f2'),mapc(col,'#a9cde0')]);
+  return sc();};
+const cats=['Kits','Passeio','Descanso','Alimentação','Brincar'];
 const products=[
  {id:'coleira-acolchoada',name:'Coleira acolchoada',cat:'Passeio',art:'coleira',sizes:{P:49.9,M:54.9,G:59.9},guide:{P:'20–30 cm de pescoço',M:'30–40 cm de pescoço',G:'40–52 cm de pescoço'},colors:[{n:'Vermelho',dot:'#d23f57'},{n:'Azul',dot:'#3f86a8',map:[['#d23f57','#3f86a8'],['#a82c42','#245a75'],['#ff8fa0','#9fd0e6']]},{n:'Verde',dot:'#5d8a5a',map:[['#d23f57','#5d8a5a'],['#a82c42','#3e6340'],['#ff8fa0','#a8cfa4']]}],desc:'Coleira com forro macio por dentro e fivela de engate rápido. Plaquinha dourada para o nome do pet.'},
  {id:'peitoral-confort',name:'Peitoral ajustável',cat:'Passeio',art:'peitoral',sizes:{P:79.9,M:89.9,G:99.9},guide:{P:'35–45 cm de peito',M:'45–60 cm de peito',G:'60–80 cm de peito'},colors:[{n:'Azul',dot:'#3f86a8'},{n:'Caramelo',dot:'#e8994a',map:[['#2f6f8f','#b86a24'],['#3f86a8','#e8994a'],['#245a75','#8a4a14']]},{n:'Vinho',dot:'#a83a52',map:[['#2f6f8f','#7a2436'],['#3f86a8','#a83a52'],['#245a75','#5a1626']]}],desc:'Peitoral com regulagem no pescoço e no peito, para passeios sem puxar a garganta.'},
@@ -410,9 +462,13 @@ const products=[
  {id:'tapete-alimentacao',name:'Tapete de alimentação',cat:'Alimentação',art:'tapete',price:39.9,desc:'Tapete de silicone com borda que segura a água e os grãos que caem da tigela.'},
  {id:'bolinhas',name:'Kit 2 bolinhas',cat:'Brincar',art:'bolinha',price:24.9,desc:'Duas bolinhas de borracha que quicam e boiam, para buscar no parque ou na piscina.'},
  {id:'corda-algodao',name:'Corda de cabo de guerra',cat:'Brincar',art:'corda',price:29.9,desc:'Corda de algodão com nós nas pontas, para puxar e morder.'},
- {id:'tapete-lamber',name:'Tapete de lamber',cat:'Brincar',art:'lamber',price:34.9,desc:'Espalhe patê ou fruta amassada nos relevos e o pet se distrai lambendo. Ajuda a acalmar.'}
+ {id:'tapete-lamber',name:'Tapete de lamber',cat:'Brincar',art:'lamber',price:34.9,desc:'Espalhe patê ou fruta amassada nos relevos e o pet se distrai lambendo. Ajuda a acalmar.'},
+ {id:'kit-passeio',name:'Kit Passeio',cat:'Kits',kit:['coleira-acolchoada','guia-trancada','porta-saquinhos'],kitNote:'Coleira no tamanho M e na cor vermelha. Para trocar, avise no WhatsApp.',price:129.9,bg:'var(--blush)',desc:'Tudo para sair de casa: coleira acolchoada, guia trançada e porta-saquinhos.'},
+ {id:'kit-soneca',name:'Kit Soneca',cat:'Kits',kit:['cama-redonda','manta-pet'],kitNote:'Cama no tamanho M, cor caramelo, e manta azul. Para trocar, avise no WhatsApp.',price:199.9,bg:'var(--sky)',desc:'A cama redonda nuvem com a manta de pelúcia, para o cochilo da tarde.'},
+ {id:'kit-diversao',name:'Kit Diversão',cat:'Kits',kit:['bolinhas','corda-algodao','tapete-lamber'],price:79.9,bg:'var(--mint)',desc:'Kit 2 bolinhas, corda de cabo de guerra e tapete de lamber: brincadeira para a semana toda.'}
 ];
 const byId=Object.fromEntries(products.map(p=>[p.id,p]));
+const sumKit=p=>p.kit.reduce((a,id)=>{const q=byId[id];return a+(q.sizes?(q.sizes.M??from(q)):q.price);},0);
 const from=p=>p.sizes?Math.min(...Object.values(p.sizes)):p.price;
 
 /* ---- catalog ---- */
@@ -426,7 +482,7 @@ function drawGrid(){
   if(order==='asc')list=[...list].sort((a,b)=>from(a)-from(b));
   if(order==='desc')list=[...list].sort((a,b)=>from(b)-from(a));
   if(order==='az')list=[...list].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
-  grid.innerHTML=list.map(p=>`<article class="card"><a class="pic" href="#${p.id}" aria-label="${esc(p.name)}">${draw(p)}</a><div class="body"><span class="cat">${p.cat}${p.colors?' · '+p.colors.length+' cores':''}</span><h3><a href="#${p.id}">${esc(p.name)}</a></h3><div class="row"><span class="prices"><span class="price">${p.sizes?'<small>a partir de </small>':''}${brl(from(p))}</span><span class="pix"><b>${brl(pixOf(from(p)))}</b> no Pix</span></span><button class="add" data-add="${p.id}" aria-label="Adicionar ${esc(p.name)} ao carrinho">+ <span>Adicionar</span></button></div></div></article>`).join('');
+  grid.innerHTML=list.map(p=>`<article class="card"><a class="pic" href="#${p.id}" aria-label="${esc(p.name)}">${draw(p)}</a><div class="body">${p.kit?`<span class="badge">Economize ${brl(sumKit(p)-p.price)}</span>`:''}<span class="cat">${p.cat}${p.colors?' · '+p.colors.length+' cores':''}</span><h3><a href="#${p.id}">${esc(p.name)}</a></h3><div class="row"><span class="prices"><span class="price">${p.sizes?'<small>a partir de </small>':''}${brl(from(p))}</span><span class="pix"><b>${brl(pixOf(from(p)))}</b> no Pix</span></span><button class="add" data-add="${p.id}" aria-label="Adicionar ${esc(p.name)} ao carrinho">+ <span>Adicionar</span></button></div></div></article>`).join('');
   document.getElementById('empty').hidden=list.length>0;
   document.getElementById('count').textContent=list.length+(list.length===1?' produto':' produtos');
 }
@@ -467,7 +523,7 @@ function buildLink(){
   $('need').textContent=cart.length&&miss.length?'Para enviar, preencha '+miss.join(' e ')+'.':'';
   const ent=document.querySelector('[name=ent]:checked').value,pag=document.querySelector('[name=pag]:checked').value;
   const sub=cart.reduce((a,l)=>a+unit(l)*l.q,0);
-  const lines=cart.map(l=>{const p=byId[l.id];const tag=[l.s?'tam. '+l.s:'',l.c?'cor '+l.c:''].filter(Boolean).join(', ');return `• ${l.q}x ${p.name}${tag?' ('+tag+')':''} — ${brl(unit(l)*l.q)}`;});
+  const lines=cart.map(l=>{const p=byId[l.id];const tag=p.kit?p.kit.map(id=>byId[id].name).join(' + '):[l.s?'tam. '+l.s:'',l.c?'cor '+l.c:''].filter(Boolean).join(', ');return `• ${l.q}x ${p.name}${tag?' ('+tag+')':''} — ${brl(unit(l)*l.q)}`;});
   const cid=$('f-cidade').value.trim(),obs=$('f-obs').value.trim();
   const msg=[DEMO?'*PEDIDO DE TESTE — loja demonstrativa*':null,'Olá! Quero fazer este pedido na Caramelo & Cia:','',...lines,'',`Subtotal: ${brl(sub)} (sem frete)`,pag==='Pix'?`Total no Pix (5% off): ${brl(pixOf(sub))} + frete`:null,`Nome: ${nome}`,`CEP: ${cep.value}`,cid?`Bairro/cidade: ${cid}`:null,`Entrega: ${ent}`,`Pagamento: ${pag}`,obs?`Obs.: ${obs}`:null].filter(x=>x!==null).join('\n');
   const a=$('send');a.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;a.setAttribute('aria-disabled',String(!ok));
@@ -483,16 +539,17 @@ $('open-cart').addEventListener('click',()=>{$('sent').hidden=true;cartD.showMod
 for(const d of [cartD,pdD]){d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close();});}
 pdD.addEventListener('close',()=>{if(byId[location.hash.slice(1)])history.replaceState(null,'',location.pathname+location.search+'#produtos');});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)add(b.dataset.add);});
-let sel='',qty=1,col='';
+let sel='',qty=1,col='',view='obj';
 function openProduct(id){
-  const p=byId[id];if(!p)return;sel=p.sizes?Object.keys(p.sizes)[1]:'';col=p.colors?p.colors[0].n:'';qty=1;
+  const p=byId[id];if(!p)return;sel=p.sizes?Object.keys(p.sizes)[1]:'';col=p.colors?p.colors[0].n:'';qty=1;view='obj';
   const rel=[...products.filter(x=>x.cat===p.cat&&x.id!==p.id),...products.filter(x=>x.cat!==p.cat)].slice(0,3);
   const render=()=>{
     const price=p.sizes?p.sizes[sel]:p.price;
-    $('pd-in').innerHTML=`<button class="x closer" data-close aria-label="Fechar">×</button><div class="pd"><div class="pic">${draw(p,col)}</div><div class="info"><span class="muted">${p.cat}</span><h2 id="pd-title">${esc(p.name)}</h2><div><span class="price" style="font-size:28px">${brl(price)}</span><p class="pix" style="font-size:15px;margin-top:4px"><b>${brl(pixOf(price))}</b> no Pix · ou 3x de ${brl(Math.ceil(price/3*100)/100)} sem juros no cartão</p></div><p class="desc">${esc(p.desc)}</p>${p.colors?`<div><p style="font-weight:600;margin-bottom:8px">Cor: ${esc(col)}</p><div class="swatches">${p.colors.map(c=>`<button type="button" data-col="${c.n}" aria-pressed="${c.n===col}" aria-label="${c.n}" title="${c.n}" style="background:${c.dot}"></button>`).join('')}</div></div>`:''}${p.sizes?`<div><p style="font-weight:600;margin-bottom:8px">Tamanho</p><div class="sizes">${Object.keys(p.sizes).map(s=>`<button type="button" data-size="${s}" aria-pressed="${s===sel}">${s}</button>`).join('')}</div>${p.guide?`<details style="margin-top:10px;border-bottom:1px solid var(--line)"><summary style="font-size:15px;min-height:44px">Guia de tamanhos</summary><table class="guide"><thead><tr><th>Tam.</th><th>Medida de referência</th></tr></thead><tbody>${Object.entries(p.guide).map(([k,v])=>`<tr><td><b>${k}</b></td><td>${v}</td></tr>`).join('')}</tbody></table><p class="muted" style="padding-block:8px">Medidas ilustrativas. Na dúvida, mande a medida do seu pet no WhatsApp.</p></details>`:''}</div>`:''}<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="qty"><button type="button" data-q="-1" aria-label="Diminuir quantidade">−</button><output aria-live="polite">${qty}</output><button type="button" data-q="1" aria-label="Aumentar quantidade">+</button></span><button type="button" class="btn" data-buy style="flex:1">Adicionar ao carrinho</button></div><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/${WA}?text=${encodeURIComponent('Olá! Tenho uma dúvida sobre: '+p.name)}">Tirar dúvida no WhatsApp</a><p class="muted">Produto, preço e condições ilustrativos (loja demonstrativa).</p></div><div class="related"><h3>Combina com</h3><div class="mini">${rel.map(r=>`<a href="#${r.id}"><div class="pic">${draw(r)}</div><span>${esc(r.name)}<small>${brl(from(r))}</small></span></a>`).join('')}</div></div></div>`;
+    const hasScene=!p.kit&&scenes[p.art];
+    $('pd-in').innerHTML=`<button class="x closer" data-close aria-label="Fechar">×</button><div class="pd"><div class="gal"><div class="pic">${view==='uso'&&hasScene?drawScene(p,col):draw(p,col)}</div>${hasScene?`<div class="views" role="group" aria-label="Fotos do produto"><button type="button" data-view="obj" aria-pressed="${view==='obj'}">${draw(p,col)}Produto</button><button type="button" data-view="uso" aria-pressed="${view==='uso'}">${drawScene(p,col)}Em uso</button></div>`:''}</div><div class="info"><span class="muted">${p.cat}</span><h2 id="pd-title">${esc(p.name)}</h2><div><span class="price" style="font-size:28px">${brl(price)}</span><p class="pix" style="font-size:15px;margin-top:4px"><b>${brl(pixOf(price))}</b> no Pix · ou 3x de ${brl(Math.ceil(price/3*100)/100)} sem juros no cartão</p></div><p class="desc">${esc(p.desc)}</p>${p.kit?`<div><p style="font-weight:600;margin-bottom:6px">No kit</p><ul class="kitlist">${p.kit.map(id=>`<li>${esc(byId[id].name)}</li>`).join('')}</ul><p class="muted" style="margin-top:6px">Separados sairiam por ${brl(sumKit(p))}. ${p.kitNote?esc(p.kitNote):''}</p></div>`:''}${p.colors?`<div><p style="font-weight:600;margin-bottom:8px">Cor: ${esc(col)}</p><div class="swatches">${p.colors.map(c=>`<button type="button" data-col="${c.n}" aria-pressed="${c.n===col}" aria-label="${c.n}" title="${c.n}" style="background:${c.dot}"></button>`).join('')}</div></div>`:''}${p.sizes?`<div><p style="font-weight:600;margin-bottom:8px">Tamanho</p><div class="sizes">${Object.keys(p.sizes).map(s=>`<button type="button" data-size="${s}" aria-pressed="${s===sel}">${s}</button>`).join('')}</div>${p.guide?`<details style="margin-top:10px;border-bottom:1px solid var(--line)"><summary style="font-size:15px;min-height:44px">Guia de tamanhos</summary><table class="guide"><thead><tr><th>Tam.</th><th>Medida de referência</th></tr></thead><tbody>${Object.entries(p.guide).map(([k,v])=>`<tr><td><b>${k}</b></td><td>${v}</td></tr>`).join('')}</tbody></table><p class="muted" style="padding-block:8px">Medidas ilustrativas. Na dúvida, mande a medida do seu pet no WhatsApp.</p></details>`:''}</div>`:''}<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="qty"><button type="button" data-q="-1" aria-label="Diminuir quantidade">−</button><output aria-live="polite">${qty}</output><button type="button" data-q="1" aria-label="Aumentar quantidade">+</button></span><button type="button" class="btn" data-buy style="flex:1">Adicionar ao carrinho</button></div><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/${WA}?text=${encodeURIComponent('Olá! Tenho uma dúvida sobre: '+p.name)}">Tirar dúvida no WhatsApp</a><p class="muted">Produto, preço e condições ilustrativos (loja demonstrativa).</p></div><div class="related"><h3>Combina com</h3><div class="mini">${rel.map(r=>`<a href="#${r.id}"><div class="pic">${draw(r)}</div><span>${esc(r.name)}<small>${brl(from(r))}</small></span></a>`).join('')}</div></div></div>`;
   };
   render();
-  $('pd-in').onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.size){sel=t.dataset.size;render();}if(t.dataset.col){col=t.dataset.col;render();}if(t.dataset.q){qty=Math.max(1,Math.min(99,qty+Number(t.dataset.q)));render();}if(t.hasAttribute('data-buy')){add(p.id,sel,qty,col);pdD.close();}};
+  $('pd-in').onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.view){view=t.dataset.view;render();}if(t.dataset.size){sel=t.dataset.size;render();}if(t.dataset.col){col=t.dataset.col;render();}if(t.dataset.q){qty=Math.max(1,Math.min(99,qty+Number(t.dataset.q)));render();}if(t.hasAttribute('data-buy')){add(p.id,sel,qty,col);pdD.close();}};
   if(!pdD.open)pdD.showModal();else pdD.scrollTop=0;
 }
 function route(){const id=location.hash.slice(1);if(byId[id])openProduct(id);else if(pdD.open)pdD.close();}

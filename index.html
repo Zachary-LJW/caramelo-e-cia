@@ -10,6 +10,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Caramelo & Cia">
 <meta property="og:title" content="Caramelo & Cia — produtos para cães e gatos">
+<meta property="og:image" content="https://zachary-ljw.github.io/caramelo-e-cia/img/hero.webp">
 <meta property="og:description" content="Loja demonstrativa de produtos para cães e gatos: camas, coleiras, comedouros, brinquedos e kits. Monte o carrinho e faça o pedido pelo WhatsApp, com Pix.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23e8994a'/%3E%3Cellipse cx='20' cy='25' rx='8' ry='6.5' fill='%232b1d14'/%3E%3Ccircle cx='11.5' cy='16' r='3.4' fill='%232b1d14'/%3E%3Ccircle cx='17' cy='11' r='3.4' fill='%232b1d14'/%3E%3Ccircle cx='23.5' cy='11' r='3.4' fill='%232b1d14'/%3E%3Ccircle cx='28.8' cy='16' r='3.4' fill='%232b1d14'/%3E%3C/svg%3E">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
@@ -62,7 +63,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero .btn{border-color:#2b1d14;background:#2b1d14;color:#fffaf3}
 .hero .btn.ghost{background:transparent;color:#2b1d14}
-.hero svg{width:100%;height:auto;display:block}
+.hero-pic img{width:100%;height:auto;display:block;border-radius:28px;box-shadow:0 24px 50px #5a2e0a40}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero figure{order:-1;max-width:440px;margin-inline:auto}}
 figure{margin:0}
 
@@ -85,7 +86,8 @@ figure{margin:0}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 .card{display:flex;flex-direction:column;background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line)}
 .card a.pic{display:block;aspect-ratio:1/1;text-decoration:none}
-.pic svg{width:100%;height:100%;display:block}
+.pic svg,.pic img{width:100%;height:100%;display:block;object-fit:cover}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
 .card .body{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px;flex:1}
 .card .cat{font-size:13px;color:var(--soft)}
 .card h3{font-size:18px;font-weight:600;font-family:Figtree,sans-serif;line-height:1.25}
@@ -219,58 +221,7 @@ legend{font-weight:600;font-size:14px;margin-bottom:6px}
       <p>Camas, coleiras, comedouros e brinquedos escolhidos para cães e gatos de verdade. Monte o carrinho e finalize pelo WhatsApp, com pagamento por Pix.</p>
       <div class="acts"><a class="btn" href="#produtos">Ver produtos</a><a class="btn ghost" href="#como-comprar">Como funciona</a></div>
     </div>
-    <figure>
-      <svg viewBox="0 0 560 460" role="img" aria-label="Ilustração de um cachorro caramelo sentado sobre uma almofada, ao lado de um comedouro e uma bolinha">
-        <defs>
-          <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd7a4"/><stop offset="1" stop-color="#f3b26a"/></linearGradient>
-          <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9a45c"/><stop offset="1" stop-color="#c97a30"/></linearGradient>
-          <clipPath id="bodyc"><path d="M200 380c-12-70 0-150 70-178 66-26 120 28 126 100 4 40-6 64-18 78Z"/></clipPath>
-        </defs>
-        <circle cx="300" cy="215" r="200" fill="url(#sun)"/>
-        <ellipse cx="290" cy="410" rx="230" ry="30" fill="#c27026" opacity=".35"/>
-        <!-- cushion -->
-        <path d="M86 372c0-28 40-44 204-44s204 16 204 44-50 46-204 46S86 400 86 372Z" fill="#cfe6f2"/>
-        <path d="M86 372c4 26 56 46 204 46s200-20 204-46c-6 18-62 30-204 30S92 390 86 372Z" fill="#a9cde0"/>
-        <path d="M120 356c40-14 300-14 340 0" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>
-        <!-- tail -->
-        <path d="M392 330c40-6 62-40 58-80" stroke="#c97a30" stroke-width="22" stroke-linecap="round" fill="none"/>
-        <path d="M446 262c4 10 6 22 2 32" stroke="#f6dcb6" stroke-width="10" stroke-linecap="round" fill="none"/>
-        <!-- body -->
-        <path d="M200 380c-12-70 0-150 70-178 66-26 120 28 126 100 4 40-6 64-18 78Z" fill="url(#fur)"/>
-        <g clip-path="url(#bodyc)"><path d="M330 200c60 30 70 120 40 190h60V180Z" fill="#b86a24" opacity=".55"/></g>
-        <path d="M250 250c-6 40 0 90 18 130h-46c-10-50-6-100 28-130Z" fill="#f6dcb6"/>
-        <!-- front legs -->
-        <path d="M232 300c-6 30-6 56-2 80h34c2-26 0-54-6-80Z" fill="#dc9248"/>
-        <path d="M292 300c-4 30-4 56 0 80h34c4-24 2-54-4-80Z" fill="#d38a40"/>
-        <ellipse cx="247" cy="382" rx="24" ry="11" fill="#f6dcb6"/><ellipse cx="309" cy="382" rx="24" ry="11" fill="#f6dcb6"/>
-        <!-- collar -->
-        <path d="M222 214c30 18 86 18 114 0l4 20c-34 18-90 18-122 0Z" fill="#d23f57"/>
-        <circle cx="280" cy="246" r="11" fill="#f4c14a"/><circle cx="276" cy="242" r="4" fill="#fff6d6"/>
-        <!-- head -->
-        <path d="M206 120c-22-6-40 30-30 64 6 20 22 30 36 24Z" fill="#a85e1e"/>
-        <path d="M354 120c22-6 40 30 30 64-6 20-22 30-36 24Z" fill="#a85e1e"/>
-        <path d="M280 70c-62 0-92 44-92 96 0 46 36 76 92 76s92-30 92-76c0-52-30-96-92-96Z" fill="url(#fur)"/>
-        <path d="M280 70c-20 0-36 6-48 14 20-4 40 0 52 14 12-14 32-18 52-14-12-8-28-14-56-14Z" fill="#f2b673" opacity=".7"/>
-        <path d="M280 150c-40 0-58 22-58 44 0 26 26 44 58 44s58-18 58-44c0-22-18-44-58-44Z" fill="#f6dcb6"/>
-        <ellipse cx="280" cy="170" rx="17" ry="12" fill="#2b1d14"/><ellipse cx="275" cy="166" rx="5" ry="3" fill="#6b5444"/>
-        <path d="M280 182v14m0 0c-6 10-18 12-26 6m26-6c6 10 18 12 26 6" stroke="#2b1d14" stroke-width="5" stroke-linecap="round" fill="none"/>
-        <path d="M268 204c4 14 20 14 24 0" fill="#d23f57"/>
-        <circle cx="243" cy="132" r="10" fill="#2b1d14"/><circle cx="317" cy="132" r="10" fill="#2b1d14"/>
-        <circle cx="246" cy="128" r="3.4" fill="#fff"/><circle cx="320" cy="128" r="3.4" fill="#fff"/>
-        <path d="M228 110c8-6 20-8 28-4M304 106c8-4 20-2 28 4" stroke="#8a4a14" stroke-width="5" stroke-linecap="round" fill="none"/>
-        <!-- bowl -->
-        <ellipse cx="460" cy="404" rx="58" ry="12" fill="#c27026" opacity=".35"/>
-        <path d="M404 362h112l-12 40h-88Z" fill="#2f6f8f"/>
-        <path d="M404 362h112l-3 10H407Z" fill="#245a75"/>
-        <ellipse cx="460" cy="362" rx="56" ry="11" fill="#3f86a8"/>
-        <ellipse cx="460" cy="362" rx="44" ry="7" fill="#8a4a14"/>
-        <circle cx="446" cy="359" r="6" fill="#b86a24"/><circle cx="462" cy="356" r="6" fill="#a85e1e"/><circle cx="476" cy="360" r="6" fill="#c97a30"/>
-        <!-- ball -->
-        <circle cx="128" cy="388" r="26" fill="#f4c14a"/>
-        <path d="M104 378c16 6 32 6 48 0M106 400c14-6 30-6 44 0" stroke="#fff6d6" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <path d="M128 362a26 26 0 0 1 22 40" stroke="#d9a32c" stroke-width="7" fill="none"/>
-      </svg>
-    </figure>
+    <figure class="hero-pic"><img src="img/hero.webp" srcset="img/hero-400.webp 400w, img/hero.webp 800w" sizes="(max-width:760px) 90vw, 46vw" width="800" height="800" alt="Cachorro vira-lata caramelo sentado numa almofada azul, de coleira vermelha, ao lado de um comedouro" fetchpriority="high"></figure>
   </div>
 </section>
 
@@ -440,9 +391,8 @@ const scenes={
 const recolor=(svg,map)=>map?map.reduce((t,[a,b])=>t.split(a).join(b),svg):svg;
 const colOf=(p,c)=>p.colors&&(p.colors.find(x=>x.n===c)||p.colors[0]);
 const mapc=(col,hex)=>{const m=col&&col.map&&col.map.find(([a])=>a===hex);return m?m[1]:hex;};
-const draw=(p,c)=>{
-  if(p.kit){const pos=[[34,44,190],[176,96,190],[64,190,170]];return `<svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="${p.bg}"/>${p.kit.map((id,i)=>{const [x,y,w]=pos[i]||pos[0];return `<g transform="translate(${x} ${y})"><rect x="4" y="8" width="${w}" height="${w}" rx="26" fill="#2b1d14" opacity=".12"/><svg width="${w}" height="${w}" viewBox="0 0 400 400"><clipPath id="k${p.id}${i}"><rect width="400" height="400" rx="54"/></clipPath><g clip-path="url(#k${p.id}${i})">${art[byId[id].art]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g><rect width="400" height="400" rx="54" fill="none" stroke="#fff" stroke-width="14"/></svg></g>`;}).join('')}</svg>`;}
-  return recolor(art[p.art](),colOf(p,c)?.map);};
+const photoKey=p=>p.kit?p.id:p.art;
+const draw=(p,c,big)=>{const k=photoKey(p);return `<img src="img/${k}-400.webp" srcset="img/${k}-400.webp 400w, img/${k}.webp 800w" sizes="${big?'(max-width:700px) 92vw, 460px':'(max-width:700px) 46vw, 300px'}" width="400" height="400" alt="${esc(p.name)}" loading="${big?'eager':'lazy'}" decoding="async">`;};
 const drawScene=(p,c)=>{const col=colOf(p,c);const sc=scenes[p.art];if(!sc)return '';
   if(p.art==='coleira')return sc(mapc(col,'#d23f57'));
   if(p.art==='peitoral')return sc(mapc(col,'#3f86a8'));
@@ -545,8 +495,8 @@ function openProduct(id){
   const rel=[...products.filter(x=>x.cat===p.cat&&x.id!==p.id),...products.filter(x=>x.cat!==p.cat)].slice(0,3);
   const render=()=>{
     const price=p.sizes?p.sizes[sel]:p.price;
-    const hasScene=!p.kit&&scenes[p.art];
-    $('pd-in').innerHTML=`<button class="x closer" data-close aria-label="Fechar">×</button><div class="pd"><div class="gal"><div class="pic">${view==='uso'&&hasScene?drawScene(p,col):draw(p,col)}</div>${hasScene?`<div class="views" role="group" aria-label="Fotos do produto"><button type="button" data-view="obj" aria-pressed="${view==='obj'}">${draw(p,col)}Produto</button><button type="button" data-view="uso" aria-pressed="${view==='uso'}">${drawScene(p,col)}Em uso</button></div>`:''}</div><div class="info"><span class="muted">${p.cat}</span><h2 id="pd-title">${esc(p.name)}</h2><div><span class="price" style="font-size:28px">${brl(price)}</span><p class="pix" style="font-size:15px;margin-top:4px"><b>${brl(pixOf(price))}</b> no Pix · ou 3x de ${brl(Math.ceil(price/3*100)/100)} sem juros no cartão</p></div><p class="desc">${esc(p.desc)}</p>${p.kit?`<div><p style="font-weight:600;margin-bottom:6px">No kit</p><ul class="kitlist">${p.kit.map(id=>`<li>${esc(byId[id].name)}</li>`).join('')}</ul><p class="muted" style="margin-top:6px">Separados sairiam por ${brl(sumKit(p))}. ${p.kitNote?esc(p.kitNote):''}</p></div>`:''}${p.colors?`<div><p style="font-weight:600;margin-bottom:8px">Cor: ${esc(col)}</p><div class="swatches">${p.colors.map(c=>`<button type="button" data-col="${c.n}" aria-pressed="${c.n===col}" aria-label="${c.n}" title="${c.n}" style="background:${c.dot}"></button>`).join('')}</div></div>`:''}${p.sizes?`<div><p style="font-weight:600;margin-bottom:8px">Tamanho</p><div class="sizes">${Object.keys(p.sizes).map(s=>`<button type="button" data-size="${s}" aria-pressed="${s===sel}">${s}</button>`).join('')}</div>${p.guide?`<details style="margin-top:10px;border-bottom:1px solid var(--line)"><summary style="font-size:15px;min-height:44px">Guia de tamanhos</summary><table class="guide"><thead><tr><th>Tam.</th><th>Medida de referência</th></tr></thead><tbody>${Object.entries(p.guide).map(([k,v])=>`<tr><td><b>${k}</b></td><td>${v}</td></tr>`).join('')}</tbody></table><p class="muted" style="padding-block:8px">Medidas ilustrativas. Na dúvida, mande a medida do seu pet no WhatsApp.</p></details>`:''}</div>`:''}<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="qty"><button type="button" data-q="-1" aria-label="Diminuir quantidade">−</button><output aria-live="polite">${qty}</output><button type="button" data-q="1" aria-label="Aumentar quantidade">+</button></span><button type="button" class="btn" data-buy style="flex:1">Adicionar ao carrinho</button></div><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/${WA}?text=${encodeURIComponent('Olá! Tenho uma dúvida sobre: '+p.name)}">Tirar dúvida no WhatsApp</a><p class="muted">Produto, preço e condições ilustrativos (loja demonstrativa).</p></div><div class="related"><h3>Combina com</h3><div class="mini">${rel.map(r=>`<a href="#${r.id}"><div class="pic">${draw(r)}</div><span>${esc(r.name)}<small>${brl(from(r))}</small></span></a>`).join('')}</div></div></div>`;
+    const hasScene=false;
+    $('pd-in').innerHTML=`<button class="x closer" data-close aria-label="Fechar">×</button><div class="pd"><div class="gal"><div class="pic">${draw(p,col,true)}</div>${hasScene?`<div class="views" role="group" aria-label="Fotos do produto"><button type="button" data-view="obj" aria-pressed="${view==='obj'}">${draw(p,col)}Produto</button><button type="button" data-view="uso" aria-pressed="${view==='uso'}">${drawScene(p,col)}Em uso</button></div>`:''}</div><div class="info"><span class="muted">${p.cat}</span><h2 id="pd-title">${esc(p.name)}</h2><div><span class="price" style="font-size:28px">${brl(price)}</span><p class="pix" style="font-size:15px;margin-top:4px"><b>${brl(pixOf(price))}</b> no Pix · ou 3x de ${brl(Math.ceil(price/3*100)/100)} sem juros no cartão</p></div><p class="desc">${esc(p.desc)}</p>${p.kit?`<div><p style="font-weight:600;margin-bottom:6px">No kit</p><ul class="kitlist">${p.kit.map(id=>`<li>${esc(byId[id].name)}</li>`).join('')}</ul><p class="muted" style="margin-top:6px">Separados sairiam por ${brl(sumKit(p))}. ${p.kitNote?esc(p.kitNote):''}</p></div>`:''}${p.colors?`<div><p style="font-weight:600;margin-bottom:8px">Cor: ${esc(col)}${col!==p.colors[0].n?` <span class="muted" style="font-weight:400">(a foto mostra o modelo ${esc(p.colors[0].n.toLowerCase())})</span>`:''}</p><div class="swatches">${p.colors.map(c=>`<button type="button" data-col="${c.n}" aria-pressed="${c.n===col}" aria-label="${c.n}" title="${c.n}" style="background:${c.dot}"></button>`).join('')}</div></div>`:''}${p.sizes?`<div><p style="font-weight:600;margin-bottom:8px">Tamanho</p><div class="sizes">${Object.keys(p.sizes).map(s=>`<button type="button" data-size="${s}" aria-pressed="${s===sel}">${s}</button>`).join('')}</div>${p.guide?`<details style="margin-top:10px;border-bottom:1px solid var(--line)"><summary style="font-size:15px;min-height:44px">Guia de tamanhos</summary><table class="guide"><thead><tr><th>Tam.</th><th>Medida de referência</th></tr></thead><tbody>${Object.entries(p.guide).map(([k,v])=>`<tr><td><b>${k}</b></td><td>${v}</td></tr>`).join('')}</tbody></table><p class="muted" style="padding-block:8px">Medidas ilustrativas. Na dúvida, mande a medida do seu pet no WhatsApp.</p></details>`:''}</div>`:''}<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="qty"><button type="button" data-q="-1" aria-label="Diminuir quantidade">−</button><output aria-live="polite">${qty}</output><button type="button" data-q="1" aria-label="Aumentar quantidade">+</button></span><button type="button" class="btn" data-buy style="flex:1">Adicionar ao carrinho</button></div><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/${WA}?text=${encodeURIComponent('Olá! Tenho uma dúvida sobre: '+p.name)}">Tirar dúvida no WhatsApp</a><p class="muted">Produto, preço e condições ilustrativos (loja demonstrativa).</p></div><div class="related"><h3>Combina com</h3><div class="mini">${rel.map(r=>`<a href="#${r.id}"><div class="pic">${draw(r)}</div><span>${esc(r.name)}<small>${brl(from(r))}</small></span></a>`).join('')}</div></div></div>`;
   };
   render();
   $('pd-in').onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.view){view=t.dataset.view;render();}if(t.dataset.size){sel=t.dataset.size;render();}if(t.dataset.col){col=t.dataset.col;render();}if(t.dataset.q){qty=Math.max(1,Math.min(99,qty+Number(t.dataset.q)));render();}if(t.hasAttribute('data-buy')){add(p.id,sel,qty,col);pdD.close();}};
